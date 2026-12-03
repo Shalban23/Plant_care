@@ -1,29 +1,20 @@
-// import React from 'react'
+import './App.css';
+import Dashboard from './components/Dashboard';
+import LoginPage from './components/LoginPage';
+import { PlantProvider } from './context/PlantContext';
+import { usePlants } from './context/plantContextRef';
 
-import PlantForm from "./PlantForm"
-
-
-
-
-
-
-function App() {
-
-  
-  
-
-  
-  
-  return (
-    <>
-     
-
-      <PlantForm/>
-
- 
-
-    </>
-  )
+function AppContent() {
+  const { isAuthenticated } = usePlants();
+  return isAuthenticated ? <Dashboard /> : <LoginPage />;
 }
 
-export default App
+function App() {
+  return (
+    <PlantProvider>
+      <AppContent />
+    </PlantProvider>
+  );
+}
+
+export default App;
